@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import { SITE_COPY, SOCIAL_LINKS, type Lang } from '../data/profile';
 import MateSpotlight from './MateSpotlight.astro';
+import BuilderLabSection from './BuilderLabSection.astro';
+import HumanBehindSection from './HumanBehindSection.astro';
 
 interface Props {
   lang: Lang;
@@ -26,6 +28,10 @@ const latestPost = posts[0];
       <span class="inline-flex items-center gap-2 rounded-full border border-ujia-orange/45 bg-ujia-orange/12 px-3.5 py-1 font-mono text-xs font-bold text-ujia-orange">
         <span class="h-2 w-2 rounded-full bg-ujia-orange animate-pulse"></span>
         <span>{copy.hero.antiCvTag}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-ujia-sage/40 bg-ujia-sage/10 px-3.5 py-1 font-mono text-xs font-semibold text-ujia-sage">
+        <span>🎯</span>
+        <span>{copy.hero.targetRolesBadge}</span>
       </span>
       <span class="inline-flex items-center gap-1.5 rounded-full border border-ujia-border bg-ujia-surface/90 px-3.5 py-1 font-mono text-xs text-ujia-muted">
         <span>📍</span>
@@ -61,10 +67,11 @@ const latestPost = posts[0];
         <span>{copy.hero.ctaMate}</span>
       </a>
       <a
-        href="#experience"
+        href="#builder"
         class="inline-flex items-center gap-2 rounded-xl border border-ujia-border bg-ujia-card px-5 py-3.5 text-sm font-bold text-ujia-text transition hover:border-ujia-muted hover:-translate-y-0.5"
       >
-        <span>{copy.hero.ctaExperience}</span>
+        <span>🏗️</span>
+        <span>{copy.hero.ctaBuilder}</span>
       </a>
       <a
         href={ujiaHref}
@@ -148,6 +155,9 @@ const latestPost = posts[0];
 <!-- FLAGSHIP SPOTLIGHT: M.A.T.E. METHOD -->
 <MateSpotlight lang={lang} />
 
+<!-- FULL-STACK & AI SYSTEMS BUILDER LAB -->
+<BuilderLabSection lang={lang} />
+
 <!-- CAREER TRACK RECORD / EXPERIENCE TIMELINE -->
 <section id="experience" class="scroll-mt-20 border-t border-ujia-border/60 bg-ujia-canvas/60 py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -204,6 +214,9 @@ const latestPost = posts[0];
     </div>
   </div>
 </section>
+
+<!-- BEHIND THE KEYBOARD & HOW I WORK -->
+<HumanBehindSection lang={lang} />
 
 <!-- TECHNICAL ARSENAL & CERTIFICATIONS -->
 <section id="stack" class="scroll-mt-20 py-20">

@@ -1,0 +1,60 @@
+---
+import { SITE_COPY, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = SITE_COPY[lang].humanBehind;
+---
+
+<section id="human" class="scroll-mt-20 border-t border-ujia-border/60 py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-3xl">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-ujia-yellow">
+        {copy.eyebrow}
+      </span>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-ujia-text sm:text-4xl">
+        {copy.title}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ujia-muted">
+        {copy.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        copy.cards.map((card) => (
+          <div class="rounded-2xl border border-ujia-border bg-ujia-surface/90 p-6 shadow-md transition hover:border-ujia-orange/50">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-ujia-border bg-ujia-card text-2xl">
+              {card.icon}
+            </span>
+            <h3 class="mt-4 text-lg font-extrabold text-ujia-text">{card.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ujia-muted">{card.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Target Role Fit Callout -->
+    <div class="mt-8 rounded-2xl border border-ujia-orange/45 bg-gradient-to-r from-ujia-orange/12 via-ujia-card/85 to-ujia-cyan/12 p-6 sm:p-7">
+      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div>
+          <h3 class="font-mono text-xs font-extrabold uppercase tracking-wider text-ujia-orange">
+            🎯 {copy.roleFitTitle}
+          </h3>
+          <p class="mt-1.5 max-w-4xl text-sm font-medium leading-relaxed text-ujia-text sm:text-base">
+            {copy.roleFitBody}
+          </p>
+        </div>
+        <a
+          href="#contact"
+          class="inline-flex shrink-0 items-center justify-center rounded-xl bg-ujia-orange px-5 py-3 text-xs font-extrabold text-ujia-bg shadow transition hover:bg-ujia-orange/90 sm:text-sm"
+        >
+          {lang === 'es' ? 'Conversemos →' : "Let's Talk →"}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

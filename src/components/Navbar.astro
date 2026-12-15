@@ -29,35 +29,41 @@ const isUjiaActive = currentPath.includes('unjuniorenapuros') || currentPath.inc
       </span>
       <span class="flex flex-col leading-tight">
         <span>Tony Crespo</span>
-        <span class="font-mono text-[11px] font-medium text-ujia-cyan">AI Quality &amp; SDT</span>
+        <span class="font-mono text-[11px] font-medium text-ujia-cyan">Quality &amp; AI Architect</span>
       </span>
     </a>
 
     <!-- Desktop Nav -->
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main Navigation">
       <a
         href={`${homePrefix}#about`}
-        class="rounded-lg px-3 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
+        class="rounded-lg px-2.5 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
       >
         {copy.about}
       </a>
       <a
         href={`${homePrefix}#mate`}
-        class="rounded-lg px-3 py-2 text-sm font-semibold text-ujia-orange transition hover:bg-ujia-orange/10"
+        class="rounded-lg px-2.5 py-2 text-sm font-semibold text-ujia-orange transition hover:bg-ujia-orange/10"
       >
         {copy.mate}
       </a>
       <a
+        href={`${homePrefix}#builder`}
+        class="rounded-lg px-2.5 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
+      >
+        {copy.builder}
+      </a>
+      <a
         href={`${homePrefix}#experience`}
-        class="rounded-lg px-3 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
+        class="rounded-lg px-2.5 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
       >
         {copy.experience}
       </a>
       <a
-        href={`${homePrefix}#stack`}
-        class="rounded-lg px-3 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
+        href={`${homePrefix}#human`}
+        class="rounded-lg px-2.5 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
       >
-        {copy.stack}
+        {copy.human}
       </a>
       <a
         href={ujiaHref}
@@ -119,7 +125,7 @@ const isUjiaActive = currentPath.includes('unjuniorenapuros') || currentPath.inc
       <button
         id="mobile-menu-btn"
         type="button"
-        class="inline-flex items-center justify-center rounded-lg border border-ujia-border bg-ujia-surface p-2 text-ujia-muted transition hover:text-ujia-text md:hidden"
+        class="inline-flex items-center justify-center rounded-lg border border-ujia-border bg-ujia-surface p-2 text-ujia-muted transition hover:text-ujia-text lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Toggle Menu"
@@ -132,7 +138,7 @@ const isUjiaActive = currentPath.includes('unjuniorenapuros') || currentPath.inc
   </div>
 
   <!-- Mobile Dropdown -->
-  <div id="mobile-menu" class="hidden border-t border-ujia-border bg-ujia-surface/95 px-4 py-4 md:hidden">
+  <div id="mobile-menu" class="hidden border-t border-ujia-border bg-ujia-surface/95 px-4 py-4 lg:hidden">
     <nav class="flex flex-col gap-2" aria-label="Mobile Navigation">
       <a href={`${homePrefix}#about`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ujia-text hover:bg-ujia-card">
         {copy.about}
@@ -140,11 +146,14 @@ const isUjiaActive = currentPath.includes('unjuniorenapuros') || currentPath.inc
       <a href={`${homePrefix}#mate`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-semibold text-ujia-orange hover:bg-ujia-card">
         🧉 {copy.mate}
       </a>
+      <a href={`${homePrefix}#builder`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ujia-text hover:bg-ujia-card">
+        {copy.builder}
+      </a>
       <a href={`${homePrefix}#experience`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ujia-text hover:bg-ujia-card">
         {copy.experience}
       </a>
-      <a href={`${homePrefix}#stack`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ujia-text hover:bg-ujia-card">
-        {copy.stack}
+      <a href={`${homePrefix}#human`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ujia-text hover:bg-ujia-card">
+        {copy.human}
       </a>
       <a
         href={ujiaHref}
