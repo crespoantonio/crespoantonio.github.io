@@ -7,7 +7,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = SITE_COPY[lang].contact;
-const ujiaHref = lang === 'es' ? '/unjuniorenapuros/' : '/en/unjuniorenapuros/';
 ---
 
 <footer id="contact" class="border-t border-ujia-border bg-ujia-canvas/90 pt-16 pb-12">
@@ -75,8 +74,8 @@ const ujiaHref = lang === 'es' ? '/unjuniorenapuros/' : '/en/unjuniorenapuros/';
           mate-sdt
         </a>
         <span>·</span>
-        <a href={ujiaHref} class="hover:text-ujia-cyan">
-          Un Junior en Apuros
+        <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="hover:text-ujia-cyan">
+          github.com/crespoantonio
         </a>
         <span>·</span>
         <a href={`mailto:${SOCIAL_LINKS.email}`} class="hover:text-ujia-text">

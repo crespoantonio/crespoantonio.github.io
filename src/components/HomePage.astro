@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import { SITE_COPY, SOCIAL_LINKS, type Lang } from '../data/profile';
 import MateSpotlight from './MateSpotlight.astro';
 import BuilderLabSection from './BuilderLabSection.astro';
@@ -11,13 +10,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = SITE_COPY[lang];
-const ujiaHref = lang === 'es' ? '/unjuniorenapuros/' : '/en/unjuniorenapuros/';
-const blogPrefix = lang === 'es' ? '/blog/' : '/en/blog/';
-
-const posts = (await getCollection('blog', (entry) => entry.data.lang === lang)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-const latestPost = posts[0];
 ---
 
 <!-- HERO SECTION -->
@@ -74,11 +66,10 @@ const latestPost = posts[0];
         <span>{copy.hero.ctaBuilder}</span>
       </a>
       <a
-        href={ujiaHref}
+        href="#experience"
         class="inline-flex items-center gap-2 rounded-xl border border-ujia-cyan/45 bg-ujia-cyan/10 px-5 py-3.5 text-sm font-bold text-ujia-cyan transition hover:bg-ujia-cyan/20 hover:-translate-y-0.5"
       >
-        <span>🎙️</span>
-        <span>{copy.hero.ctaUjia}</span>
+        <span>{copy.hero.ctaExperience}</span>
       </a>
     </div>
 
@@ -275,99 +266,6 @@ const latestPost = posts[0];
           ))
         }
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- UN JUNIOR EN APUROS PREVIEW SECTION -->
-<section id="unjuniorenapuros" class="scroll-mt-20 border-t border-ujia-border/60 bg-ujia-canvas/75 py-20">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="rounded-3xl border border-ujia-cyan/40 bg-gradient-to-br from-ujia-surface via-ujia-card/90 to-ujia-surface p-6 shadow-xl sm:p-10">
-      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div>
-          <span class="inline-flex items-center gap-2 rounded-full border border-ujia-cyan/45 bg-ujia-cyan/15 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ujia-cyan">
-            <span>{copy.ujiaPreview.eyebrow}</span>
-          </span>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-ujia-text sm:text-4xl">
-            {copy.ujiaPreview.title}
-          </h2>
-        </div>
-
-        <a
-          href={ujiaHref}
-          class="inline-flex items-center gap-2 self-start rounded-xl bg-ujia-cyan px-5 py-3 text-sm font-extrabold text-ujia-bg shadow transition hover:bg-ujia-cyan/90 lg:self-auto"
-        >
-          <span>{copy.ujiaPreview.ctaHub}</span>
-          <span>→</span>
-        </a>
-      </div>
-
-      <!-- The Paradox Quote -->
-      <blockquote class="mt-6 rounded-2xl border-l-4 border-ujia-cyan bg-ujia-bg/75 p-5 text-sm leading-relaxed text-ujia-text sm:text-base">
-        {copy.ujiaPreview.paradoxQuote}
-      </blockquote>
-
-      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-ujia-muted sm:text-base">
-        {copy.ujiaPreview.description}
-      </p>
-
-      <!-- 3 Channels: Blog, YouTube, Spotify -->
-      <div class="mt-8 grid gap-5 md:grid-cols-3">
-        {
-          copy.ujiaPreview.channels.map((ch) => (
-            <div class="flex flex-col justify-between rounded-2xl border border-ujia-border bg-ujia-bg/85 p-5">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-2xl" aria-hidden="true">{ch.icon}</span>
-                  <span
-                    class:list={[
-                      'rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold',
-                      ch.statusTone === 'live'
-                        ? 'bg-ujia-sage/15 text-ujia-sage border border-ujia-sage/40'
-                        : 'bg-ujia-orange/15 text-ujia-orange border border-ujia-orange/40',
-                    ]}
-                  >
-                    {ch.status}
-                  </span>
-                </div>
-                <h3 class="mt-3 text-base font-bold text-ujia-text">{ch.name}</h3>
-                <p class="mt-2 text-xs leading-relaxed text-ujia-muted sm:text-sm">{ch.desc}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-
-      <!-- Featured Latest Blog Post Card -->
-      {
-        latestPost && (
-          <div class="mt-7 rounded-2xl border border-ujia-orange/40 bg-ujia-bg/95 p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-xs font-bold uppercase tracking-wider text-ujia-orange">
-                {lang === 'es' ? '📝 Última publicación en el blog' : '📝 Latest Blog Post'}
-              </span>
-              <span class="font-mono text-xs text-ujia-dim">
-                {latestPost.data.category} · {latestPost.data.readingTime}
-              </span>
-            </div>
-            <h3 class="mt-2 text-lg font-extrabold text-ujia-text sm:text-xl">
-              <a href={`${blogPrefix}${latestPost.data.slugId}/`} class="transition hover:text-ujia-orange">
-                {latestPost.data.title}
-              </a>
-            </h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-ujia-muted">{latestPost.data.description}</p>
-            <div class="mt-4">
-              <a
-                href={`${blogPrefix}${latestPost.data.slugId}/`}
-                class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-ujia-cyan transition hover:text-ujia-orange"
-              >
-                <span>{lang === 'es' ? 'Leer artículo completo' : 'Read full article'}</span>
-                <span>→</span>
-              </a>
-            </div>
-          </div>
-        )
-      }
     </div>
   </div>
 </section>

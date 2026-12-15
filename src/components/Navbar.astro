@@ -9,9 +9,6 @@ interface Props {
 const { lang, switchHref } = Astro.props;
 const copy = SITE_COPY[lang].nav;
 const homePrefix = lang === 'es' ? '/' : '/en/';
-const ujiaHref = lang === 'es' ? '/unjuniorenapuros/' : '/en/unjuniorenapuros/';
-const currentPath = Astro.url.pathname;
-const isUjiaActive = currentPath.includes('unjuniorenapuros') || currentPath.includes('/blog/');
 ---
 
 <header class="sticky top-0 z-50 border-b border-ujia-border/70 bg-ujia-bg/85 backdrop-blur-md">
@@ -66,16 +63,10 @@ const isUjiaActive = currentPath.includes('unjuniorenapuros') || currentPath.inc
         {copy.human}
       </a>
       <a
-        href={ujiaHref}
-        class:list={[
-          'ml-1 flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition',
-          isUjiaActive
-            ? 'border-ujia-cyan bg-ujia-cyan/15 text-ujia-cyan'
-            : 'border-ujia-border bg-ujia-surface/80 text-ujia-text hover:border-ujia-cyan/60 hover:text-ujia-cyan',
-        ]}
+        href={`${homePrefix}#stack`}
+        class="rounded-lg px-2.5 py-2 text-sm font-medium text-ujia-muted transition hover:bg-ujia-card/70 hover:text-ujia-text"
       >
-        <span aria-hidden="true">🎙️</span>
-        <span>{copy.ujia}</span>
+        {copy.stack}
       </a>
     </nav>
 
@@ -155,11 +146,8 @@ const isUjiaActive = currentPath.includes('unjuniorenapuros') || currentPath.inc
       <a href={`${homePrefix}#human`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ujia-text hover:bg-ujia-card">
         {copy.human}
       </a>
-      <a
-        href={ujiaHref}
-        class="mobile-nav-link rounded-lg border border-ujia-cyan/40 bg-ujia-cyan/10 px-3 py-2 text-sm font-semibold text-ujia-cyan"
-      >
-        🎙️ {copy.ujia}
+      <a href={`${homePrefix}#stack`} class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ujia-text hover:bg-ujia-card">
+        {copy.stack}
       </a>
       <a
         href={`${homePrefix}#contact`}

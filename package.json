@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal website, engineering showcase (M.A.T.E. Method), and Un Junior en Apuros hub by Antonio 'Tony' Crespo.",
+  "description": "Personal website and engineering showcase (M.A.T.E. Method & Systems Architecture) by Antonio 'Tony' Crespo.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

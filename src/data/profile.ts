@@ -16,8 +16,6 @@ export const SOCIAL_LINKS = {
   cypressRepo: 'https://github.com/crespoantonio/cypress_typescript_ui',
   seleniumRepo: 'https://github.com/crespoantonio/selenium-java-example',
   kofi: 'https://ko-fi.com/crespoantonio',
-  youtubeChannel: 'https://www.youtube.com/@unjuniorenapuros',
-  spotifyShow: '', // Ready to paste Spotify Show URL once live
 };
 
 export const SITE_COPY = {
@@ -26,7 +24,7 @@ export const SITE_COPY = {
       title:
         'Antonio "Tony" Crespo — Quality & AI Systems Architect · Principal SDET & Full-Stack Builder',
       description:
-        'Presentación profesional de Antonio "Tony" Crespo: Quality & AI Systems Architect, Principal SDET, Full-Stack Builder, creador de M.A.T.E. (Spec-Driven Testing) y de Un Junior en Apuros.',
+        'Presentación profesional de Antonio "Tony" Crespo: Quality & AI Systems Architect, Principal SDET, Full-Stack Builder y creador de M.A.T.E. (Spec-Driven Testing).',
     },
     nav: {
       about: 'Quién Soy',
@@ -34,7 +32,7 @@ export const SITE_COPY = {
       builder: 'Lo Que Construyo',
       experience: 'Trayectoria',
       human: 'Cómo Trabajo',
-      ujia: 'Un Junior en Apuros',
+      stack: 'Arsenal & Certs',
       contact: 'Hablemos',
       langSwitchLabel: 'EN',
       langSwitchTitle: 'Read in English',
@@ -52,7 +50,7 @@ export const SITE_COPY = {
       lead: 'En vez de mandarte un PDF estático de dos páginas, armé este espacio para mostrarte cómo pienso y qué hago en la práctica: no audito el software mirando desde afuera. Diseño estrategias de calidad y frameworks de automatización con la misma soltura con la que programo arquitecturas de backend, motores de evaluación de IA y productos completos — mate de por medio y cero humo corporativo.',
       ctaMate: 'Ver M.A.T.E. (npx mate-sdt)',
       ctaBuilder: 'Sistemas & IA que construyo',
-      ctaUjia: 'Ir a Un Junior en Apuros',
+      ctaExperience: 'Ver trayectoria profesional',
       stats: [
         {
           value: '7+ años en IT',
@@ -78,7 +76,7 @@ export const SITE_COPY = {
       paragraphs: [
         'No salí de un molde tradicional ni de repetir de memoria un manual de ISTQB. Mi formación universitaria de base viene de la UTN (Licenciatura en Higiene y Seguridad en el Trabajo): durante años recorrí y audité procesos y riesgos operativos reales en más de 100 empresas de diferentes actividades —como industrias manufactureras, obras en construcción, comercios y servicios—, y además trabajé durante un año como Jefe de Trabajos Prácticos (JTP) en la Universidad Nacional de Rafaela (UNRAF), en la cátedra "Condiciones y Medio Ambiente de Trabajo".',
         'Hace más de 7 años traje esa obsesión por entender cómo fallan los sistemas reales al mundo del software de manera autodidacta. Arranqué desde las bases en testing, fui armando arquitecturas de automatización desde cero y crecí hasta liderar equipos y estrategias de calidad para productos globales. En ese recorrido confirmé lo que hoy más me define: para diseñar calidad a nivel Staff o Principal no alcanza con probar desde la superficie; hay que entender y saber construir el sistema por dentro.',
-        'Hoy combino la ingeniería de automatización determinística con el desarrollo full-stack y la nueva frontera de calidad aplicada a IA (Spec-Driven Development, Context & Harness Engineering y evaluación rigurosa de modelos), asegurando que la velocidad de los agentes no termine en deuda técnica explosiva. Y cuando surge la oportunidad también disfruto compartir experiencias con la comunidad —como haber participado de speaker en la primera edición de Testear.la, dar charlas invitadas en universidades o lo que estoy empezando a construir en Un Junior en Apuros.',
+        'Hoy combino la ingeniería de automatización determinística con el desarrollo full-stack y la nueva frontera de calidad aplicada a IA (Spec-Driven Development, Context & Harness Engineering y evaluación rigurosa de modelos), asegurando que la velocidad de los agentes no termine en deuda técnica explosiva. Y cuando surge la oportunidad también disfruto compartir experiencias con la comunidad —como haber participado de speaker en la primera edición de Testear.la o dar charlas invitadas en universidades.',
       ],
       pillarsTitle: 'Mis 5 Principios Innegociables de Ingeniería',
       pillars: [
@@ -445,38 +443,6 @@ export const SITE_COPY = {
         },
       ],
     },
-    ujiaPreview: {
-      eyebrow: 'Comunidad, Blog, YouTube & Spotify',
-      title: '🎙️ Un Junior en Apuros',
-      paradoxQuote:
-        '¿Por qué "Un Junior en Apuros" después de años liderando equipos y arquitectura? Porque en tecnología el cambio es tan vertiginoso que todos —incluso los más Seniors— nos volvemos a sentir un junior en apuros frente a un paradigma nuevo. Y porque jamás me olvidé de lo que se siente tener miedo en tu primera daily.',
-      description:
-        'Mi espacio abierto de divulgación y reflexión sin cassette: artículos de trinchera acá en el blog, series prácticas en YouTube y episodios hablados con mate de por medio en Spotify.',
-      ctaHub: 'Entrar al espacio completo de Un Junior en Apuros',
-      channels: [
-        {
-          icon: '📝',
-          name: 'Blog & Artículos de Trinchera',
-          status: 'Activo · Post inaugural publicado',
-          statusTone: 'live',
-          desc: 'Opinión con fundamento, arquitectura real, carrera en IT y verdades incómodas sobre testing e IA sin humo corporativo.',
-        },
-        {
-          icon: '📺',
-          name: 'Canal de YouTube',
-          status: 'En producción · Próximamente',
-          statusTone: 'soon',
-          desc: 'Series como "5 Conceptos en 5 Minutos", bootcamps de Playwright, k6, AI Evals con Promptfoo y el Método M.A.T.E. paso a paso.',
-        },
-        {
-          icon: '🎧',
-          name: 'Podcast en Spotify',
-          status: 'Grabando Temp. 1 · Próximamente',
-          statusTone: 'soon',
-          desc: 'Charlas a fondo de 40 minutos como con tu Tech Lead de confianza: Testing ≠ Checking, entrevistas, síndrome del impostor y agentes.',
-        },
-      ],
-    },
     contact: {
       eyebrow: '¿Hablamos?',
       title: 'Si buscás un Staff / Principal SDET o AI Quality Lead con verdadero músculo de Builder, charlemos.',
@@ -493,7 +459,7 @@ export const SITE_COPY = {
       title:
         'Antonio "Tony" Crespo — Quality & AI Systems Architect · Principal SDET & Full-Stack Builder',
       description:
-        'Engineering portfolio of Antonio "Tony" Crespo: Quality & AI Systems Architect, Principal SDET, Full-Stack Builder, creator of the M.A.T.E. Spec-Driven Testing framework, and host of Un Junior en Apuros.',
+        'Engineering portfolio of Antonio "Tony" Crespo: Quality & AI Systems Architect, Principal SDET, Full-Stack Builder, and creator of the M.A.T.E. Spec-Driven Testing framework.',
     },
     nav: {
       about: 'About Me',
@@ -501,7 +467,7 @@ export const SITE_COPY = {
       builder: 'Systems I Build',
       experience: 'Track Record',
       human: 'How I Work',
-      ujia: 'Un Junior en Apuros',
+      stack: 'Stack & Certs',
       contact: "Let's Talk",
       langSwitchLabel: 'ES',
       langSwitchTitle: 'Ver en Español',
@@ -519,7 +485,7 @@ export const SITE_COPY = {
       lead: 'Instead of sending you a static two-page PDF, I built this space to show how I think and operate in practice: I never audit software from the sidelines. I design enterprise quality strategies and automation frameworks with the exact same fluency I use to build backend architectures, AI evaluation engines, and complete products—zero corporate fluff, mate on my desk.',
       ctaMate: 'Explore M.A.T.E. (npx mate-sdt)',
       ctaBuilder: 'Systems & AI I Build',
-      ctaUjia: 'Visit Un Junior en Apuros',
+      ctaExperience: 'See Career Track Record',
       stats: [
         {
           value: '7+ Yrs in Tech',
@@ -545,7 +511,7 @@ export const SITE_COPY = {
       paragraphs: [
         'I did not come out of a traditional mold or start by memorizing ISTQB definitions. My university foundation comes from Argentina’s National Technological University (UTN, Licentiate Degree in Occupational Health & Industrial Hygiene): for years I audited on-site processes and operational risks across more than 100 companies in diverse sectors—such as manufacturing industries, construction sites, commerce, and services—and worked for one year as Teaching Assistant (Jefe de Trabajos Prácticos) at Universidad Nacional de Rafaela (UNRAF) in the "Working Conditions and Environment" course.',
         'Over 7 years ago, I brought that obsession with understanding how real systems fail into software engineering as a self-taught builder. Starting from the ground up in testing, I built automation frameworks from scratch and grew into leading quality strategy and engineering teams across global platforms. Along the way, one conviction shaped my career: to drive quality at a Staff or Principal level, testing from the outside is not enough—you need to know how to architect and build the system from within.',
-        'Today I combine deterministic test automation with full-stack product engineering and modern AI Quality Engineering (Spec-Driven Development, Context & Harness Engineering, and rigorous model evaluation) so agentic speed never turns into explosive technical debt. Whenever I get the chance, I also enjoy giving back to the community—from speaking at the very first edition of Testear.la and delivering guest talks at universities, to what I am now building with Un Junior en Apuros.',
+        'Today I combine deterministic test automation with full-stack product engineering and modern AI Quality Engineering (Spec-Driven Development, Context & Harness Engineering, and rigorous model evaluation) so agentic speed never turns into explosive technical debt. Whenever I get the chance, I also enjoy giving back to the community—from speaking at the very first edition of Testear.la to delivering guest talks at universities.',
       ],
       pillarsTitle: '5 Non-Negotiable Engineering Principles',
       pillars: [
@@ -909,38 +875,6 @@ export const SITE_COPY = {
           badge: 'University Degree · UTN (2014–2017)',
           title: 'Licentiate Degree in Occupational Health & Industrial Hygiene (B.S. Equiv.)',
           detail: 'Universidad Tecnológica Nacional — university degree focused on systems auditing, regulatory compliance, and operational risk management.',
-        },
-      ],
-    },
-    ujiaPreview: {
-      eyebrow: 'Community, Blog, YouTube & Spotify',
-      title: '🎙️ Un Junior en Apuros',
-      paradoxQuote:
-        'Why call it "Un Junior en Apuros" ("A Junior in Trouble") after years leading teams and architecture? Because tech shifts so fast that all of us—Seniors included—feel like a junior in trouble again when facing a brand-new paradigm. And because I never forgot what it feels like to be terrified in your very first standup.',
-      description:
-        'My open content hub and engineering journal: candid long-form articles right here on the blog, hands-on technical series on YouTube, and unfiltered mate-fueled conversations on Spotify.',
-      ctaHub: 'Explore the Un Junior en Apuros Hub',
-      channels: [
-        {
-          icon: '📝',
-          name: 'Blog & Trench Notes',
-          status: 'Live · Inaugural Post Out',
-          statusTone: 'live',
-          desc: 'Opinionated essays on Quality Engineering, AI agents, career growth, and uncomfortable industry truths—zero corporate fluff.',
-        },
-        {
-          icon: '📺',
-          name: 'YouTube Channel',
-          status: 'In Production · Coming Soon',
-          statusTone: 'soon',
-          desc: 'Series like "5 Concepts in 5 Minutes", Playwright & k6 bootcamps, LLM Evals with Promptfoo, and deep dives on the M.A.T.E. Method.',
-        },
-        {
-          icon: '🎧',
-          name: 'Spotify Podcast',
-          status: 'Recording Season 1 · Coming Soon',
-          statusTone: 'soon',
-          desc: '40-minute conversations like grabbing a mate with your trusted Tech Lead: Testing ≠ Checking, interviews, impostor syndrome, and AI.',
         },
       ],
     },
