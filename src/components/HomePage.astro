@@ -3,6 +3,7 @@ import { SITE_COPY, SOCIAL_LINKS, type Lang } from '../data/profile';
 import MateSpotlight from './MateSpotlight.astro';
 import BuilderLabSection from './BuilderLabSection.astro';
 import HumanBehindSection from './HumanBehindSection.astro';
+import TalksSection from './TalksSection.astro';
 
 interface Props {
   lang: Lang;
@@ -66,10 +67,12 @@ const copy = SITE_COPY[lang];
         <span>{copy.hero.ctaBuilder}</span>
       </a>
       <a
-        href="#experience"
+        href={SOCIAL_LINKS.cvPdf}
+        download="Antonio_Crespo_CV.pdf"
         class="inline-flex items-center gap-2 rounded-xl border border-ujia-cyan/45 bg-ujia-cyan/10 px-5 py-3.5 text-sm font-bold text-ujia-cyan transition hover:bg-ujia-cyan/20 hover:-translate-y-0.5"
       >
-        <span>{copy.hero.ctaExperience}</span>
+        <span>📄</span>
+        <span>{copy.hero.ctaCvPdf}</span>
       </a>
     </div>
 
@@ -208,6 +211,9 @@ const copy = SITE_COPY[lang];
 
 <!-- BEHIND THE KEYBOARD & HOW I WORK -->
 <HumanBehindSection lang={lang} />
+
+<!-- TALKS, WORKSHOPS & COMMUNITY EDUCATION -->
+<TalksSection lang={lang} />
 
 <!-- TECHNICAL ARSENAL & CERTIFICATIONS -->
 <section id="stack" class="scroll-mt-20 py-20">
