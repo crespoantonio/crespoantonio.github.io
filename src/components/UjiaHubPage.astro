@@ -1,0 +1,311 @@
+---
+import { getCollection } from 'astro:content';
+import { SOCIAL_LINKS, type Lang } from '../data/profile';
+import MediaCard from './MediaCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const blogPrefix = lang === 'es' ? '/blog/' : '/en/blog/';
+const homeHref = lang === 'es' ? '/' : '/en/';
+
+const posts = (await getCollection('blog', (entry) => entry.data.lang === lang)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const mediaItems = (await getCollection('media', (entry) => entry.data.lang === lang)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const youtubeItems = mediaItems.filter((m) => m.data.platform === 'youtube');
+const spotifyItems = mediaItems.filter((m) => m.data.platform === 'spotify');
+
+const ui =
+  lang === 'es'
+    ? {
+        backHome: '← Volver a mi presentación principal',
+        badge: 'Blog · YouTube · Spotify Podcast',
+        title: '🎙️ Un Junior en Apuros',
+        subtitle:
+          'Tu Tech Lead de confianza tomando unos mates con vos. Cero ego, cero humo corporativo y ingeniería real bajada a tierra.',
+        paradoxTitle: 'La paradoja del nombre',
+        paradoxBody:
+          'Aunque llevo más de 7 años en la trinchera liderando estrategia de calidad y equipos técnicos, este espacio se llama "Un Junior en Apuros" por dos razones: primero, porque en tecnología el cambio es tan bestia que hasta el más Senior se siente un junior en apuros frente a un paradigma nuevo; y segundo, porque jamás me olvidé de lo que se siente tener miedo en tu primera daily o frente a un bug un viernes a las seis de la tarde.',
+        tabs: {
+          all: 'Todo el Ecosistema',
+          blog: '📝 Blog & Artículos',
+          youtube: '📺 YouTube',
+          spotify: '🎧 Spotify Podcast',
+        },
+        blogHeading: '📝 Publicaciones & Notas de Trinchera',
+        blogSub: 'Artículos para leer tranquilo: carrera, criterio técnico, Spec-Driven Testing y la realidad de trabajar con IA.',
+        readMore: 'Leer publicación completa →',
+        youtubeHeading: '📺 Series y Videos en YouTube',
+        youtubeSub:
+          'Píldoras de "5 Conceptos en 5 Minutos", bootcamps técnicos de Playwright/k6/AI Evals y el Método M.A.T.E. en vivo.',
+        spotifyHeading: '🎧 El Podcast en Spotify',
+        spotifySub:
+          'Episodios hablados de 35 a 45 minutos pensados para acompañarte caminando, en el auto o cebando unos mates sin mirar la pantalla.',
+        youtubeChannelBtn: 'Ir al canal @unjuniorenapuros ↗',
+        spotifySoonBadge: 'Temporada 1 en grabación',
+      }
+    : {
+        backHome: '← Back to main portfolio',
+        badge: 'Blog · YouTube · Spotify Podcast',
+        title: '🎙️ Un Junior en Apuros',
+        subtitle:
+          'Like grabbing a mate with your trusted Tech Lead. Zero ego, zero corporate smoke, and pragmatic Quality Engineering from the trenches.',
+        paradoxTitle: 'Why "A Junior in Trouble"?',
+        paradoxBody:
+          'Even after 7+ years leading quality strategy and engineering teams, I named this space "Un Junior en Apuros" for two reasons: first, tech evolves so relentlessly that every Senior feels like a junior in trouble when a new paradigm hits; second, I never forgot what it feels like to be terrified in your first standup or staring at a Friday-afternoon production incident.',
+        tabs: {
+          all: 'All Channels',
+          blog: '📝 Blog & Essays',
+          youtube: '📺 YouTube',
+          spotify: '🎧 Spotify Podcast',
+        },
+        blogHeading: '📝 Blog & Trench Essays',
+        blogSub: 'Long-form writing on Quality Engineering, career ownership, Spec-Driven Testing, and building with AI agents.',
+        readMore: 'Read full post →',
+        youtubeHeading: '📺 YouTube Series & Deep Dives',
+        youtubeSub:
+          'Fast "5 Concepts in 5 Minutes" explainers, Playwright/k6/AI Evals bootcamps, and hands-on M.A.T.E. workflows.',
+        spotifyHeading: '🎧 The Podcast on Spotify',
+        spotifySub:
+          '35–45 minute unfiltered audio episodes built for your commute, walk, or mate break away from screens.',
+        youtubeChannelBtn: 'Visit @unjuniorenapuros on YouTube ↗',
+        spotifySoonBadge: 'Season 1 in Production',
+      };
+---
+
+<section class="py-14 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <a
+      href={homeHref}
+      class="inline-flex items-center font-mono text-xs font-bold text-ujia-muted transition hover:text-ujia-orange"
+    >
+      {ui.backHome}
+    </a>
+
+    <!-- Hero Header -->
+    <div class="mt-6 rounded-3xl border border-ujia-cyan/40 bg-gradient-to-br from-ujia-surface via-ujia-card to-ujia-surface p-7 shadow-2xl sm:p-10">
+      <span class="inline-flex items-center gap-2 rounded-full border border-ujia-orange/45 bg-ujia-orange/15 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ujia-orange">
+        <span>🧉</span>
+        <span>{ui.badge}</span>
+      </span>
+
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ujia-text sm:text-5xl">
+        {ui.title}
+      </h1>
+      <p class="mt-3 max-w-3xl text-base font-medium text-ujia-cyan sm:text-lg">
+        {ui.subtitle}
+      </p>
+
+      <div class="mt-6 rounded-2xl border-l-4 border-ujia-orange bg-ujia-bg/80 p-5">
+        <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-ujia-yellow">
+          {ui.paradoxTitle}
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ujia-muted sm:text-base">
+          {ui.paradoxBody}
+        </p>
+      </div>
+
+      <!-- Interactive Channel Filter Tabs -->
+      <div class="mt-7 flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Content channel filter">
+        <button
+          type="button"
+          data-filter-btn="all"
+          class="ujia-tab-btn rounded-xl border border-ujia-orange bg-ujia-orange px-4 py-2 text-xs font-extrabold text-ujia-bg transition sm:text-sm"
+        >
+          {ui.tabs.all}
+        </button>
+        <button
+          type="button"
+          data-filter-btn="blog"
+          class="ujia-tab-btn rounded-xl border border-ujia-border bg-ujia-bg/80 px-4 py-2 text-xs font-bold text-ujia-text transition hover:border-ujia-orange sm:text-sm"
+        >
+          {ui.tabs.blog}
+        </button>
+        <button
+          type="button"
+          data-filter-btn="youtube"
+          class="ujia-tab-btn rounded-xl border border-ujia-border bg-ujia-bg/80 px-4 py-2 text-xs font-bold text-ujia-text transition hover:border-ujia-coral sm:text-sm"
+        >
+          {ui.tabs.youtube}
+        </button>
+        <button
+          type="button"
+          data-filter-btn="spotify"
+          class="ujia-tab-btn rounded-xl border border-ujia-border bg-ujia-bg/80 px-4 py-2 text-xs font-bold text-ujia-text transition hover:border-ujia-sage sm:text-sm"
+        >
+          {ui.tabs.spotify}
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. BLOG SECTION -->
+    <div id="section-blog" data-section-group="blog" class="mt-14">
+      <div class="flex flex-col justify-between gap-2 border-b border-ujia-border pb-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="text-2xl font-extrabold text-ujia-text">{ui.blogHeading}</h2>
+          <p class="mt-1 text-sm text-ujia-muted">{ui.blogSub}</p>
+        </div>
+        <span class="font-mono text-xs font-bold text-ujia-orange">
+          {posts.length} {posts.length === 1 ? (lang === 'es' ? 'artículo' : 'post') : lang === 'es' ? 'artículos' : 'posts'}
+        </span>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {
+          posts.map((post) => {
+            const formattedDate = post.data.pubDate.toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            });
+            return (
+              <article class="group flex flex-col justify-between rounded-2xl border border-ujia-border bg-ujia-surface/95 p-6 shadow-lg transition hover:border-ujia-orange/70 hover:-translate-y-0.5">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <span class="rounded-md bg-ujia-orange/15 px-2.5 py-1 font-bold text-ujia-orange">
+                      {post.data.category}
+                    </span>
+                    <span class="text-ujia-dim">
+                      {formattedDate} · {post.data.readingTime}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-4 text-xl font-extrabold leading-snug text-ujia-text transition group-hover:text-ujia-orange">
+                    <a href={`${blogPrefix}${post.data.slugId}/`}>{post.data.title}</a>
+                  </h3>
+
+                  <p class="mt-2.5 text-sm leading-relaxed text-ujia-muted">{post.data.description}</p>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ujia-border/60 pt-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    {post.data.tags.slice(0, 3).map((t) => (
+                      <span class="rounded bg-ujia-card px-2 py-0.5 font-mono text-[11px] text-ujia-muted">
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={`${blogPrefix}${post.data.slugId}/`}
+                    class="font-mono text-xs font-bold text-ujia-cyan transition hover:text-ujia-orange"
+                  >
+                    {ui.readMore}
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- 2. YOUTUBE SECTION -->
+    <div id="section-youtube" data-section-group="youtube" class="mt-16">
+      <div class="flex flex-col justify-between gap-3 border-b border-ujia-border pb-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="text-2xl font-extrabold text-ujia-text">{ui.youtubeHeading}</h2>
+          <p class="mt-1 text-sm text-ujia-muted">{ui.youtubeSub}</p>
+        </div>
+        {
+          SOCIAL_LINKS.youtubeChannel && (
+            <a
+              href={SOCIAL_LINKS.youtubeChannel}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="self-start rounded-xl border border-ujia-coral/50 bg-ujia-coral/15 px-3.5 py-2 font-mono text-xs font-bold text-ujia-coral transition hover:bg-ujia-coral/25 sm:self-auto"
+            >
+              {ui.youtubeChannelBtn}
+            </a>
+          )
+        }
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {
+          youtubeItems.map((item) => (
+            <MediaCard
+              lang={lang}
+              title={item.data.title}
+              description={item.data.description}
+              platform="youtube"
+              status={item.data.status}
+              seriesOrTag={item.data.seriesOrTag}
+              duration={item.data.duration}
+              youtubeId={item.data.youtubeId}
+              externalUrl={item.data.externalUrl}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 3. SPOTIFY PODCAST SECTION -->
+    <div id="section-spotify" data-section-group="spotify" class="mt-16">
+      <div class="flex flex-col justify-between gap-3 border-b border-ujia-border pb-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="text-2xl font-extrabold text-ujia-text">{ui.spotifyHeading}</h2>
+          <p class="mt-1 text-sm text-ujia-muted">{ui.spotifySub}</p>
+        </div>
+        <span class="self-start rounded-xl border border-ujia-sage/45 bg-ujia-sage/15 px-3.5 py-2 font-mono text-xs font-bold text-ujia-sage sm:self-auto">
+          🎙️ {ui.spotifySoonBadge}
+        </span>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {
+          spotifyItems.map((item) => (
+            <MediaCard
+              lang={lang}
+              title={item.data.title}
+              description={item.data.description}
+              platform="spotify"
+              status={item.data.status}
+              seriesOrTag={item.data.seriesOrTag}
+              duration={item.data.duration}
+              spotifyEpisodeId={item.data.spotifyEpisodeId}
+              spotifyShowId={item.data.spotifyShowId}
+              externalUrl={item.data.externalUrl}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+  const sections = document.querySelectorAll<HTMLElement>('[data-section-group]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filterBtn ?? 'all';
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-ujia-orange', active);
+        b.classList.toggle('text-ujia-bg', active);
+        b.classList.toggle('border-ujia-orange', active);
+        b.classList.toggle('bg-ujia-bg/80', !active);
+        b.classList.toggle('text-ujia-text', !active);
+        b.classList.toggle('border-ujia-border', !active);
+      });
+
+      sections.forEach((sec) => {
+        const group = sec.dataset.sectionGroup;
+        if (filter === 'all' || group === filter) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

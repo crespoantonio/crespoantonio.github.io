@@ -1,0 +1,360 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_COPY, SOCIAL_LINKS, type Lang } from '../data/profile';
+import MateSpotlight from './MateSpotlight.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = SITE_COPY[lang];
+const ujiaHref = lang === 'es' ? '/unjuniorenapuros/' : '/en/unjuniorenapuros/';
+const blogPrefix = lang === 'es' ? '/blog/' : '/en/blog/';
+
+const posts = (await getCollection('blog', (entry) => entry.data.lang === lang)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const latestPost = posts[0];
+---
+
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Top Badges -->
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="inline-flex items-center gap-2 rounded-full border border-ujia-orange/45 bg-ujia-orange/12 px-3.5 py-1 font-mono text-xs font-bold text-ujia-orange">
+        <span class="h-2 w-2 rounded-full bg-ujia-orange animate-pulse"></span>
+        <span>{copy.hero.antiCvTag}</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-ujia-border bg-ujia-surface/90 px-3.5 py-1 font-mono text-xs text-ujia-muted">
+        <span>📍</span>
+        <span>{copy.hero.locationBadge}</span>
+      </span>
+    </div>
+
+    <!-- Main Identity & Pitch -->
+    <div class="mt-7 max-w-4xl">
+      <p class="font-mono text-sm font-semibold text-ujia-cyan sm:text-base">
+        {copy.hero.greeting} <span class="text-ujia-text font-extrabold">{copy.hero.name}</span>
+      </p>
+      <p class="mt-1.5 font-mono text-xs font-medium uppercase tracking-wider text-ujia-yellow sm:text-sm">
+        {copy.hero.roleLine}
+      </p>
+
+      <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-ujia-text sm:text-5xl lg:text-[3.35rem] lg:leading-[1.13]">
+        {copy.hero.headline}
+      </h1>
+
+      <p class="mt-6 max-w-3xl text-base leading-relaxed text-ujia-muted sm:text-lg">
+        {copy.hero.lead}
+      </p>
+    </div>
+
+    <!-- Hero CTAs -->
+    <div class="mt-8 flex flex-wrap items-center gap-3.5">
+      <a
+        href="#mate"
+        class="inline-flex items-center gap-2 rounded-xl bg-ujia-orange px-5 py-3.5 text-sm font-extrabold text-ujia-bg shadow-lg shadow-ujia-orange/15 transition hover:bg-ujia-orange/90 hover:-translate-y-0.5"
+      >
+        <span>🧉</span>
+        <span>{copy.hero.ctaMate}</span>
+      </a>
+      <a
+        href="#experience"
+        class="inline-flex items-center gap-2 rounded-xl border border-ujia-border bg-ujia-card px-5 py-3.5 text-sm font-bold text-ujia-text transition hover:border-ujia-muted hover:-translate-y-0.5"
+      >
+        <span>{copy.hero.ctaExperience}</span>
+      </a>
+      <a
+        href={ujiaHref}
+        class="inline-flex items-center gap-2 rounded-xl border border-ujia-cyan/45 bg-ujia-cyan/10 px-5 py-3.5 text-sm font-bold text-ujia-cyan transition hover:bg-ujia-cyan/20 hover:-translate-y-0.5"
+      >
+        <span>🎙️</span>
+        <span>{copy.hero.ctaUjia}</span>
+      </a>
+    </div>
+
+    <!-- Social Quick Bar -->
+    <div class="mt-6 flex flex-wrap items-center gap-5 font-mono text-xs text-ujia-dim">
+      <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="transition hover:text-ujia-cyan">
+        linkedin.com/in/antonio-crespo89 ↗
+      </a>
+      <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="transition hover:text-ujia-orange">
+        github.com/crespoantonio ↗
+      </a>
+      <a href={`mailto:${SOCIAL_LINKS.email}`} class="transition hover:text-ujia-text">
+        {SOCIAL_LINKS.email}
+      </a>
+    </div>
+
+    <!-- 4 Key Proof Cards -->
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        copy.hero.stats.map((stat) => (
+          <div class="rounded-2xl border border-ujia-border bg-ujia-surface/85 p-5 shadow-md">
+            <p class="font-mono text-xl font-extrabold text-ujia-orange sm:text-2xl">{stat.value}</p>
+            <p class="mt-2 text-xs leading-relaxed text-ujia-muted sm:text-sm">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT & ENGINEERING PHILOSOPHY -->
+<section id="about" class="scroll-mt-20 border-t border-ujia-border/60 bg-ujia-canvas/60 py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-3xl">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-ujia-cyan">
+        {copy.about.eyebrow}
+      </span>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-ujia-text sm:text-4xl">
+        {copy.about.title}
+      </h2>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-12">
+      <!-- Narrative Story -->
+      <div class="space-y-4 text-base leading-relaxed text-ujia-muted lg:col-span-6">
+        {copy.about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+
+      <!-- 5 Non-Negotiable Pillars -->
+      <div class="lg:col-span-6">
+        <h3 class="mb-4 font-mono text-sm font-bold uppercase tracking-wider text-ujia-yellow">
+          {copy.about.pillarsTitle}
+        </h3>
+        <div class="space-y-3.5">
+          {
+            copy.about.pillars.map((pillar) => (
+              <div class="rounded-2xl border border-ujia-border bg-ujia-surface/90 p-4 transition hover:border-ujia-cyan/50">
+                <div class="flex items-start gap-3">
+                  <span class="text-xl" aria-hidden="true">{pillar.icon}</span>
+                  <div>
+                    <h4 class="text-sm font-bold text-ujia-text sm:text-base">{pillar.title}</h4>
+                    <p class="mt-1 text-xs leading-relaxed text-ujia-muted sm:text-sm">{pillar.desc}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP SPOTLIGHT: M.A.T.E. METHOD -->
+<MateSpotlight lang={lang} />
+
+<!-- CAREER TRACK RECORD / EXPERIENCE TIMELINE -->
+<section id="experience" class="scroll-mt-20 border-t border-ujia-border/60 bg-ujia-canvas/60 py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-3xl">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-ujia-orange">
+        {copy.experience.eyebrow}
+      </span>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-ujia-text sm:text-4xl">
+        {copy.experience.title}
+      </h2>
+      <p class="mt-3 text-base text-ujia-muted">
+        {copy.experience.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-10 space-y-8">
+      {
+        copy.experience.items.map((companyBlock) => (
+          <div class="rounded-3xl border border-ujia-border bg-ujia-surface/90 p-6 shadow-lg sm:p-8">
+            <div class="flex flex-col justify-between gap-2 border-b border-ujia-border/80 pb-4 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="text-xl font-extrabold text-ujia-text sm:text-2xl">{companyBlock.company}</h3>
+                <p class="mt-0.5 text-xs font-medium text-ujia-cyan sm:text-sm">{companyBlock.progression}</p>
+              </div>
+              <span class="self-start rounded-full border border-ujia-border bg-ujia-card px-3.5 py-1 font-mono text-xs font-semibold text-ujia-yellow sm:self-auto">
+                {companyBlock.period}
+              </span>
+            </div>
+
+            <div class="mt-6 space-y-6">
+              {companyBlock.roles.map((role) => (
+                <div class="relative border-l-2 border-ujia-orange/50 pl-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-base font-bold text-ujia-text sm:text-lg">{role.title}</h4>
+                    <div class="flex items-center gap-2 font-mono text-xs">
+                      <span class="rounded bg-ujia-cyan/15 px-2 py-0.5 text-ujia-cyan">{role.domain}</span>
+                      <span class="text-ujia-dim">{role.date}</span>
+                    </div>
+                  </div>
+                  <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ujia-muted">
+                    {role.bullets.map((b) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ujia-orange" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL ARSENAL & CERTIFICATIONS -->
+<section id="stack" class="scroll-mt-20 py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-3xl">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-ujia-cyan">
+        {copy.stack.eyebrow}
+      </span>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-ujia-text sm:text-4xl">
+        {copy.stack.title}
+      </h2>
+    </div>
+
+    <!-- Skill Groups -->
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        copy.stack.groups.map((group) => (
+          <div class="rounded-2xl border border-ujia-border bg-ujia-surface/90 p-6">
+            <h3
+              class:list={[
+                'text-base font-extrabold',
+                group.accent === 'orange'
+                  ? 'text-ujia-orange'
+                  : group.accent === 'cyan'
+                    ? 'text-ujia-cyan'
+                    : 'text-ujia-sage',
+              ]}
+            >
+              {group.title}
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {group.tags.map((tag) => (
+                <span class="rounded-lg border border-ujia-border bg-ujia-card px-2.5 py-1 font-mono text-xs text-ujia-text">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Certifications & Speaking -->
+    <div class="mt-12">
+      <h3 class="font-mono text-sm font-bold uppercase tracking-wider text-ujia-yellow">
+        {copy.stack.certsTitle}
+      </h3>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {
+          copy.stack.certs.map((cert) => (
+            <div class="rounded-2xl border border-ujia-border bg-ujia-card/70 p-5">
+              <span class="font-mono text-xs font-bold text-ujia-orange">{cert.badge}</span>
+              <h4 class="mt-1.5 text-base font-bold text-ujia-text">{cert.title}</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-ujia-muted sm:text-sm">{cert.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UN JUNIOR EN APUROS PREVIEW SECTION -->
+<section id="unjuniorenapuros" class="scroll-mt-20 border-t border-ujia-border/60 bg-ujia-canvas/75 py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="rounded-3xl border border-ujia-cyan/40 bg-gradient-to-br from-ujia-surface via-ujia-card/90 to-ujia-surface p-6 shadow-xl sm:p-10">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-ujia-cyan/45 bg-ujia-cyan/15 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ujia-cyan">
+            <span>{copy.ujiaPreview.eyebrow}</span>
+          </span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-ujia-text sm:text-4xl">
+            {copy.ujiaPreview.title}
+          </h2>
+        </div>
+
+        <a
+          href={ujiaHref}
+          class="inline-flex items-center gap-2 self-start rounded-xl bg-ujia-cyan px-5 py-3 text-sm font-extrabold text-ujia-bg shadow transition hover:bg-ujia-cyan/90 lg:self-auto"
+        >
+          <span>{copy.ujiaPreview.ctaHub}</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <!-- The Paradox Quote -->
+      <blockquote class="mt-6 rounded-2xl border-l-4 border-ujia-cyan bg-ujia-bg/75 p-5 text-sm leading-relaxed text-ujia-text sm:text-base">
+        {copy.ujiaPreview.paradoxQuote}
+      </blockquote>
+
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-ujia-muted sm:text-base">
+        {copy.ujiaPreview.description}
+      </p>
+
+      <!-- 3 Channels: Blog, YouTube, Spotify -->
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {
+          copy.ujiaPreview.channels.map((ch) => (
+            <div class="flex flex-col justify-between rounded-2xl border border-ujia-border bg-ujia-bg/85 p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-2xl" aria-hidden="true">{ch.icon}</span>
+                  <span
+                    class:list={[
+                      'rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold',
+                      ch.statusTone === 'live'
+                        ? 'bg-ujia-sage/15 text-ujia-sage border border-ujia-sage/40'
+                        : 'bg-ujia-orange/15 text-ujia-orange border border-ujia-orange/40',
+                    ]}
+                  >
+                    {ch.status}
+                  </span>
+                </div>
+                <h3 class="mt-3 text-base font-bold text-ujia-text">{ch.name}</h3>
+                <p class="mt-2 text-xs leading-relaxed text-ujia-muted sm:text-sm">{ch.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Featured Latest Blog Post Card -->
+      {
+        latestPost && (
+          <div class="mt-7 rounded-2xl border border-ujia-orange/40 bg-ujia-bg/95 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-ujia-orange">
+                {lang === 'es' ? '📝 Última publicación en el blog' : '📝 Latest Blog Post'}
+              </span>
+              <span class="font-mono text-xs text-ujia-dim">
+                {latestPost.data.category} · {latestPost.data.readingTime}
+              </span>
+            </div>
+            <h3 class="mt-2 text-lg font-extrabold text-ujia-text sm:text-xl">
+              <a href={`${blogPrefix}${latestPost.data.slugId}/`} class="transition hover:text-ujia-orange">
+                {latestPost.data.title}
+              </a>
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ujia-muted">{latestPost.data.description}</p>
+            <div class="mt-4">
+              <a
+                href={`${blogPrefix}${latestPost.data.slugId}/`}
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-ujia-cyan transition hover:text-ujia-orange"
+              >
+                <span>{lang === 'es' ? 'Leer artículo completo' : 'Read full article'}</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_COPY, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  alternateUrl?: string;
+}
+
+const {
+  lang,
+  title = SITE_COPY[lang].meta.title,
+  description = SITE_COPY[lang].meta.description,
+  alternateUrl,
+} = Astro.props;
+
+const defaultAlternate = lang === 'es' ? '/en/' : '/';
+const switchHref = alternateUrl ?? defaultAlternate;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://crespoantonio.github.io');
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL.toString()} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Antonio 'Tony' Crespo" />
+
+    <!-- Open Graph / Social Sharing (for sending instead of a CV) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-ujia-bg text-ujia-text antialiased selection:bg-ujia-orange/30 selection:text-ujia-text">
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none opacity-60 -z-10" aria-hidden="true"></div>
+    <Navbar lang={lang} switchHref={switchHref} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

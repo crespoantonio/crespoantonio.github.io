@@ -1,0 +1,88 @@
+---
+import { SITE_COPY, SOCIAL_LINKS, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = SITE_COPY[lang].contact;
+const ujiaHref = lang === 'es' ? '/unjuniorenapuros/' : '/en/unjuniorenapuros/';
+---
+
+<footer id="contact" class="border-t border-ujia-border bg-ujia-canvas/90 pt-16 pb-12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="rounded-2xl border border-ujia-border bg-gradient-to-br from-ujia-surface via-ujia-card to-ujia-surface p-8 shadow-xl sm:p-10">
+      <span class="inline-flex items-center gap-2 rounded-full border border-ujia-orange/40 bg-ujia-orange/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ujia-orange">
+        <span>🧉</span>
+        <span>{copy.eyebrow}</span>
+      </span>
+
+      <h2 class="mt-4 max-w-3xl text-2xl font-extrabold tracking-tight text-ujia-text sm:text-3xl">
+        {copy.title}
+      </h2>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ujia-muted">
+        {copy.subtitle}
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3.5">
+        <a
+          href={`mailto:${SOCIAL_LINKS.email}`}
+          class="inline-flex items-center gap-2 rounded-xl bg-ujia-orange px-5 py-3 text-sm font-bold text-ujia-bg shadow-md transition hover:bg-ujia-orange/90 hover:-translate-y-0.5"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>{copy.emailCta}</span>
+        </a>
+
+        <a
+          href={SOCIAL_LINKS.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-ujia-cyan/50 bg-ujia-cyan/10 px-5 py-3 text-sm font-bold text-ujia-cyan transition hover:bg-ujia-cyan/20 hover:-translate-y-0.5"
+        >
+          <span>💼</span>
+          <span>{copy.linkedinCta}</span>
+        </a>
+
+        <a
+          href={SOCIAL_LINKS.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-ujia-border bg-ujia-bg/70 px-5 py-3 text-sm font-semibold text-ujia-text transition hover:border-ujia-muted hover:-translate-y-0.5"
+        >
+          <span>🐙</span>
+          <span>{copy.githubCta}</span>
+        </a>
+
+        <a
+          href={SOCIAL_LINKS.kofi}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-ujia-border bg-ujia-bg/50 px-4 py-3 text-sm font-medium text-ujia-muted transition hover:border-ujia-orange/50 hover:text-ujia-orange"
+        >
+          <span>🧉</span>
+          <span>Ko-fi</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-ujia-border/50 pt-6 text-xs text-ujia-dim sm:flex-row">
+      <p>{copy.footerNote}</p>
+      <div class="flex flex-wrap items-center gap-4 font-mono">
+        <a href={SOCIAL_LINKS.mateRepo} target="_blank" rel="noopener noreferrer" class="hover:text-ujia-orange">
+          mate-sdt
+        </a>
+        <span>·</span>
+        <a href={ujiaHref} class="hover:text-ujia-cyan">
+          Un Junior en Apuros
+        </a>
+        <span>·</span>
+        <a href={`mailto:${SOCIAL_LINKS.email}`} class="hover:text-ujia-text">
+          {SOCIAL_LINKS.email}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
